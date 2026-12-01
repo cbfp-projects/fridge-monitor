@@ -1,58 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-05-27T03:53:49.907Z",
-  "items": [
-    {
-      "id": "550e8400-e29b-41d4-a716-446655440000",
-      "name": "Whole milk",
-      "location": "fridge",
-      "expirationDate": "2026-06-08",
-      "quantity": 1,
-      "unit": "Quart",
-      "notes": "",
-      "addedAt": "2026-05-24T10:00:00Z"
-    },
-    {
-      "id": "2b7129a6-c035-4021-8acf-79a53d3165c1",
-      "name": "Eggs",
-      "location": "fridge",
-      "expirationDate": "2026-06-16",
-      "quantity": 1,
-      "unit": "Dozen",
-      "notes": "",
-      "addedAt": "2026-05-25T02:50:44.679Z"
-    },
-    {
-      "id": "e842c5fe-8e78-4e53-86a8-b5bf0fe60752",
-      "name": "Greek Yogurt",
-      "location": "fridge",
-      "expirationDate": "2026-06-24",
-      "quantity": 5,
-      "unit": "",
-      "notes": "",
-      "addedAt": "2026-05-25T02:51:18.407Z"
-    },
-    {
-      "id": "9c3e3db4-afc2-4a0b-9c61-745b7ce24e69",
-      "name": "Chocolate Pudding",
-      "location": "fridge",
-      "expirationDate": "2026-07-30",
-      "quantity": 2,
-      "unit": "Packs",
-      "notes": "",
-      "addedAt": "2026-05-25T02:53:55.944Z"
-    },
-    {
-      "id": "197c6bd2-adbf-4583-babb-e190deecde8f",
-      "name": "Rice Pudding",
-      "location": "fridge",
-      "expirationDate": "2026-07-31",
-      "quantity": 2,
-      "unit": "Packs",
-      "notes": "",
-      "addedAt": "2026-05-25T02:54:27.781Z"
-    }
-  ],
+  "updatedAt": "2026-12-01T18:51:00.000Z",
+  "items": [],
   "nameHistory": [
     {
       "name": "Pacific cod",
