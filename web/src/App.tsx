@@ -17,10 +17,11 @@ import { ItemFormModal } from "./components/ItemFormModal";
 import { RecipeSuggestionsSection } from "./components/RecipeSuggestionsSection";
 import { ShoppingBagView } from "./components/ShoppingBagView";
 import type { AppScreen } from "./types/app";
-import type { GroceryItem, GroceryList } from "./types/grocery";
+import type { GroceryItem, GroceryList, GroceryStore } from "./types/grocery";
 import type { Inventory, InventoryAction, InventoryItem, LocationFilter } from "./types/inventory";
 import type { RecipeBook, RecipeMatch } from "./types/recipe";
 import { applyGroceryMutation, createGroceryItem, groceryItemFromInventory } from "./utils/grocery-mutation";
+import { DEFAULT_GROCERY_STORE } from "./utils/grocery-stores";
 import { applyInventoryMutation } from "./utils/inventory-mutation";
 import { formatDateTime } from "./utils/expiry";
 import { normalizeIngredientName } from "./utils/item-normalization";
@@ -232,11 +233,13 @@ export default function App() {
 
   async function handleBuy(item: InventoryItem) {
     if (grocerySourceIds.has(item.id)) return;
-    const entry = groceryItemFromInventory(item);
+    const entry = groceryItemFromInventory({ ...item, store: DEFAULT_GROCERY_STORE });
     await persistGrocery("add", entry, (prev) => applyGroceryMutation(prev, "add", entry));
   }
 
-  async function handleGroceryAdd(item: Pick<GroceryItem, "name" | "quantity" | "unit">) {
+  async function handleGroceryAdd(
+    item: Pick<GroceryItem, "name" | "quantity" | "unit" | "store">,
+  ) {
     if (!grocery) {
       setSyncError("Failed to load grocery list");
       return;
@@ -268,6 +271,7 @@ export default function App() {
         name: ingredient.name,
         quantity: ingredient.quantity,
         unit: ingredient.unit,
+        store: DEFAULT_GROCERY_STORE,
       });
       await persistGrocery("add", entry, (prev) => applyGroceryMutation(prev, "add", entry));
       pendingNames.add(normalized);
@@ -285,9 +289,9 @@ export default function App() {
     );
   }
 
-  function handleGroceryClearChecked() {
-    void persistGrocery("clearChecked", { id: "" }, (prev) =>
-      applyGroceryMutation(prev, "clearChecked", { id: "" }),
+  function handleGroceryClearChecked(store: GroceryStore) {
+    void persistGrocery("clearChecked", { store }, (prev) =>
+      applyGroceryMutation(prev, "clearChecked", { store }),
     );
   }
 
@@ -297,9 +301,15 @@ export default function App() {
     );
   }
 
-  function handleGroceryCheckInBag() {
-    void persistGrocery("checkInBag", { id: "" }, (prev) =>
-      applyGroceryMutation(prev, "checkInBag", { id: "" }),
+  function handleGroceryCheckInBag(store: GroceryStore) {
+    void persistGrocery("checkInBag", { store }, (prev) =>
+      applyGroceryMutation(prev, "checkInBag", { store }),
+    );
+  }
+
+  function handleGrocerySetStore(item: GroceryItem, store: GroceryStore) {
+    void persistGrocery("setStore", { id: item.id, store }, (prev) =>
+      applyGroceryMutation(prev, "setStore", { id: item.id, store }),
     );
   }
 
@@ -478,6 +488,7 @@ export default function App() {
             onClearChecked={handleGroceryClearChecked}
             onCheckInBag={handleGroceryCheckInBag}
             onRestoreFromHistory={handleRestoreFromHistory}
+            onSetStore={handleGrocerySetStore}
           />
         </main>
       )}

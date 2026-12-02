@@ -1,9 +1,17 @@
 import type { FormEvent } from "react";
+import type { GroceryStore } from "../types/grocery";
+import {
+  DEFAULT_GROCERY_STORE,
+  GROCERY_STORE_LABELS,
+  GROCERY_STORES,
+  isGroceryStore,
+} from "../utils/grocery-stores";
 
 interface GroceryItemDraft {
   name: string;
   quantity?: number;
   unit?: string;
+  store: GroceryStore;
 }
 
 interface GroceryItemFormModalProps {
@@ -18,6 +26,7 @@ export function GroceryItemFormModal({ onClose, onSubmit }: GroceryItemFormModal
     const name = String(formData.get("name") ?? "").trim();
     const quantityValue = String(formData.get("quantity") ?? "").trim();
     const unit = String(formData.get("unit") ?? "").trim();
+    const storeValue = String(formData.get("store") ?? "").trim();
 
     if (!name) return;
 
@@ -25,6 +34,7 @@ export function GroceryItemFormModal({ onClose, onSubmit }: GroceryItemFormModal
       name,
       quantity: quantityValue === "" ? undefined : Number(quantityValue),
       unit: unit || undefined,
+      store: isGroceryStore(storeValue) ? storeValue : DEFAULT_GROCERY_STORE,
     });
   }
 
@@ -60,6 +70,17 @@ export function GroceryItemFormModal({ onClose, onSubmit }: GroceryItemFormModal
               <input name="unit" placeholder="e.g. bunch, lb" />
             </label>
           </div>
+
+          <label>
+            Store
+            <select name="store" defaultValue={DEFAULT_GROCERY_STORE} required>
+              {GROCERY_STORES.map((store) => (
+                <option key={store} value={store}>
+                  {GROCERY_STORE_LABELS[store]}
+                </option>
+              ))}
+            </select>
+          </label>
 
           <footer className="modal-footer">
             <button type="button" className="btn btn-ghost" onClick={onClose}>

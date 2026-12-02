@@ -482,6 +482,31 @@ body {
   margin-top: 0;
 }
 
+.grocery-store-picker {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.grocery-store-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.grocery-store-chip-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
 .grocery-list .grocery-row {
   display: flex;
   align-items: center;
@@ -492,6 +517,20 @@ body {
   padding: 0.85rem 1rem;
   cursor: pointer;
   min-height: 52px;
+}
+
+.grocery-store-select {
+  margin-left: auto;
+  flex-shrink: 0;
+  max-width: 8.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.4rem;
+  min-height: 32px;
 }
 
 .grocery-row-history {

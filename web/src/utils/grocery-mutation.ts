@@ -1,4 +1,5 @@
-import type { GroceryAction, GroceryItem, GroceryList } from "../types/grocery";
+import type { GroceryAction, GroceryItem, GroceryList, GroceryMutationPayload, GroceryStore } from "../types/grocery";
+import { DEFAULT_GROCERY_STORE, resolveGroceryStore } from "./grocery-stores";
 
 function addToHistory(history: GroceryItem[], ...toAdd: GroceryItem[]): void {
   for (const item of toAdd) {
@@ -11,10 +12,14 @@ function addToHistory(history: GroceryItem[], ...toAdd: GroceryItem[]): void {
   }
 }
 
+function matchesStore(item: GroceryItem, store: GroceryStore): boolean {
+  return resolveGroceryStore(item.store) === store;
+}
+
 export function applyGroceryMutation(
   data: GroceryList,
   action: GroceryAction,
-  payload: GroceryItem | Pick<GroceryItem, "id">,
+  payload: GroceryMutationPayload,
 ): GroceryList {
   const items = Array.isArray(data.items) ? [...data.items] : [];
   const shoppingBag = Array.isArray(data.shoppingBag) ? [...data.shoppingBag] : [];
@@ -37,6 +42,7 @@ export function applyGroceryMutation(
         ...item,
         checked: item.checked ?? false,
         addedAt: item.addedAt ?? now,
+        store: resolveGroceryStore(item.store),
       });
       break;
     }
@@ -56,21 +62,27 @@ export function applyGroceryMutation(
       break;
     }
     case "clearChecked": {
-      const checked = items.filter((i) => i.checked);
+      const storeFilter = (payload as { store?: GroceryStore }).store;
+      const shouldClear = (i: GroceryItem) =>
+        i.checked && (storeFilter == null || matchesStore(i, storeFilter));
+      const checked = items.filter(shouldClear);
       if (checked.length === 0) {
         throw new Error("No checked items to clear");
       }
       addToHistory(history, ...checked);
       items.length = 0;
-      items.push(...data.items.filter((i) => !i.checked));
+      items.push(...data.items.filter((i) => !shouldClear(i)));
       break;
     }
     case "checkInBag": {
-      const checkedItems = items.filter((i) => i.checked);
+      const storeFilter = (payload as { store?: GroceryStore }).store;
+      const shouldCheckIn = (i: GroceryItem) =>
+        i.checked && (storeFilter == null || matchesStore(i, storeFilter));
+      const checkedItems = items.filter(shouldCheckIn);
       if (checkedItems.length === 0) {
         throw new Error("No checked items to check in");
       }
-      const remaining = items.filter((i) => !i.checked);
+      const remaining = items.filter((i) => !shouldCheckIn(i));
       items.length = 0;
       items.push(...remaining);
       shoppingBag.push(...checkedItems.map((item) => ({ ...item, checked: false })));
@@ -94,7 +106,18 @@ export function applyGroceryMutation(
         id: crypto.randomUUID(),
         checked: false,
         addedAt: now,
+        store: resolveGroceryStore(restored.store),
       });
+      break;
+    }
+    case "setStore": {
+      const { id, store } = payload as Pick<GroceryItem, "id" | "store">;
+      if (!id || !store) {
+        throw new Error("setStore requires id and store");
+      }
+      const idx = items.findIndex((i) => i.id === id);
+      if (idx === -1) throw new Error("Item not found");
+      items[idx] = { ...items[idx], store };
       break;
     }
     default:
@@ -116,12 +139,14 @@ export function groceryItemFromInventory(item: {
   name: string;
   quantity?: number;
   unit?: string;
+  store?: GroceryStore;
 }): GroceryItem {
   return createGroceryItem({
     name: item.name,
     sourceItemId: item.id,
     quantity: item.quantity,
     unit: item.unit,
+    store: item.store,
   });
 }
 
@@ -130,6 +155,7 @@ export function createGroceryItem(item: {
   sourceItemId?: string;
   quantity?: number;
   unit?: string;
+  store?: GroceryStore;
 }): GroceryItem {
   return {
     id: crypto.randomUUID(),
@@ -137,7 +163,10 @@ export function createGroceryItem(item: {
     sourceItemId: item.sourceItemId,
     quantity: item.quantity,
     unit: item.unit,
+    store: resolveGroceryStore(item.store),
     checked: false,
     addedAt: new Date().toISOString(),
   };
 }
+
+export { DEFAULT_GROCERY_STORE };

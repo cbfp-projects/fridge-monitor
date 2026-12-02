@@ -32,6 +32,8 @@ export async function saveGroceryUpdate(request: GroceryUpdateRequest): Promise<
         ? `bag ${(request.payload as Pick<GroceryItem, "id">).id}`
       : request.action === "restoreFromHistory"
         ? `history ${(request.payload as Pick<GroceryItem, "id">).id}`
+      : request.action === "setStore"
+        ? `${(request.payload as Pick<GroceryItem, "id" | "store">).id} → ${(request.payload as Pick<GroceryItem, "id" | "store">).store}`
       : request.action === "toggle" || request.action === "delete"
         ? (request.payload as Pick<GroceryItem, "id">).id
         : (request.payload as GroceryItem).name;
