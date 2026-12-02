@@ -64,7 +64,7 @@ describe("applyGroceryMutation store handling", () => {
     const next = applyGroceryMutation(list, "restoreFromHistory", { id: "h1" });
     expect(next.items).toHaveLength(1);
     expect(next.items[0].store).toBe("whole-foods");
-    expect(next.history).toHaveLength(0);
+    expect(next.history ?? []).toHaveLength(0);
   });
 
   it("clearChecked with store only clears that store", () => {
@@ -80,6 +80,6 @@ describe("applyGroceryMutation store handling", () => {
     expect(next.items).toHaveLength(1);
     expect(next.items[0].id).toBe(target.id);
     expect(next.items[0].checked).toBe(true);
-    expect(next.history.some((h) => h.id === wf.id)).toBe(true);
+    expect(next.history?.some((h) => h.id === wf.id)).toBe(true);
   });
 });
