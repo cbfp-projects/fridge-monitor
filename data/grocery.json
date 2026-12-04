@@ -1,7 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T18:51:00.000Z",
+  "updatedAt": "2026-12-04T02:28:40.997Z",
   "shoppingBag": [],
-  "items": [],
+  "items": [
+    {
+      "id": "be0a4bae-7f8e-40b0-814e-a050ffb71c69",
+      "name": "Cerave Baby",
+      "store": "target",
+      "checked": false,
+      "addedAt": "2026-12-04T02:28:40.717Z"
+    }
+  ],
   "history": []
 }
