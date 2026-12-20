@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T02:28:40.997Z",
+  "updatedAt": "2026-12-20T18:06:07.343Z",
   "shoppingBag": [],
   "items": [
     {
@@ -9,6 +9,13 @@
       "store": "target",
       "checked": false,
       "addedAt": "2026-12-04T02:28:40.717Z"
+    },
+    {
+      "id": "d18805f3-219f-4c0b-980d-769e00e80c48",
+      "name": "Granola",
+      "store": "whole-foods",
+      "checked": false,
+      "addedAt": "2026-12-20T18:06:07.331Z"
     }
   ],
   "history": []
